@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七人跨年夜 · 幸运转盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8e8;background:radial-gradient(ellipse at 50% 55%,#39226b 0,#191743 49%,#0d0e2b 90%);min-height:100svh;font:16px "Microsoft YaHei",sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;background:#ffffff09;border:1px solid #ffffff35;border-radius:30px;padding:10px 17px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#ffffff20}button:disabled{cursor:wait}svg{vertical-align:middle}header{display:flex;align-items:center;gap:12px;padding:24px 5%}header b{margin-right:auto;font-size:21px;letter-spacing:1px}header b svg{margin-right:9px}#sound{padding:11px}main{text-align:center;padding:1vh 0 28px}h1{font-size:clamp(36px,7.1vh,82px);letter-spacing:3px;margin:0;line-height:1.3;font-weight:1000;text-shadow:0 5px #76397a;-webkit-text-stroke:1px}em{color:#ffdb62;font-style:normal}p{color:#d2cbe9;margin:12px 0;letter-spacing:1px}.stage{width:min(94vw,63vh,660px);aspect-ratio:1;margin:24px auto 13px;position:relative}.stage>svg{width:100%;overflow:visible;filter:drop-shadow(0 9px 0 #08082377)}#go{position:absolute;inset:38%;border-radius:100%;background:linear-gradient(#fff084,#ffc83e);color:#46204b;border:4px solid #fff5be;box-shadow:0 6px #d78334,0 0 0 10px #211842,0 10px 12px 8px #27104960;font-size:clamp(18px,3.2vh,32px);font-weight:1000;padding:0;-webkit-text-stroke:.6px}#go:hover{transform:scale(1.04)}#go:active{transform:translateY(3px)}#pin{position:absolute;width:12%;left:44%;top:-3%;filter:drop-shadow(0 4px 2px #230a3855)}#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}footer{display:flex;align-items:center;justify-content:center;gap:19px;color:#d6d1f3;font-size:15px}footer b{color:#ffde71;font-size:19px}footer span{height:16px;border-left:1px solid #ffffff45}dialog{color:inherit;width:min(92vw,490px);border:1px solid #7665ac;border-radius:26px;padding:26px;background:#211c48;max-height:85svh}dialog::backdrop{background:#070622bb;backdrop-filter:blur(6px)}#close{position:absolute;right:15px;top:15px;padding:5px;width:34px;font-size:18px}h2{margin:0 34px 18px 0}article{padding:14px 0;border-bottom:1px solid #ffffff21;line-height:1.65}small{display:block;color:#c0b6df;margin-bottom:4px}input{background:#151334;border-radius:14px;padding:12px;border:1px solid #7665ac;width:100%}.result{text-align:center;padding:18px 0 0}.result h2{margin:18px 0 26px;line-height:1.6}.gold,.gold:hover{color:#301947;background:#ffdc67;padding:12px 30px}.actions{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}#warning{color:#ffb4aa}
+@media(max-width:650px){header{gap:6px;padding:18px 3%}header b{font-size:16px}header b svg{width:29px;margin-right:4px}header button{font-size:14px;padding:8px 10px;gap:4px}#sound{padding:8px}h1{font-size:10vw;letter-spacing:1px}main{padding-top:6svh}p{font-size:14px}.stage{margin:6svh auto 4svh}#go{font-size:5vw;box-shadow:0 4px #d78334,0 0 0 7px #211842}#sky .burst{opacity:.35}}
+@media(max-width:390px){header button svg{display:none}#sound svg{display:block}}
+</style>
+<svg id="sky"></svg>
+<header><b><svg width="42" height="40" viewBox="0 0 44 40"><g transform="rotate(-28 22 20)"><circle cx="22" cy="20" r="14" fill="#ffcf51"/><path d="M8 16C-16 30 60 30 36 16" fill="none" stroke="#ff8bbb" stroke-width="4"/></g><path d="M35 0l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="white"/></svg>跨年派对</b><button id="all"></button><button id="log"></button><button id="sound" aria-label="音效"></button></header>
+<main><h1>七人跨年<em>幸运转盘</em></h1><p>100 种玩法，抽一抽今晚去哪儿、玩什么！</p>
+<div class="stage"><svg viewBox="-300 -300 600 600" id="wheel"></svg><svg viewBox="0 0 70 86" id="pin"><path d="M6 33A29 29 0 1 1 64 33Q62 48 35 81Q8 48 6 33" fill="#ff526f" stroke="#301737" stroke-width="5"/><circle cx="35" cy="31" r="14" fill="#fff7db"/><circle cx="35" cy="31" r="7" fill="#ffb73d"/></svg><button id="go">开始抽奖</button></div>
+<footer><div id="count"></div><span></span><div>本轮不重复</div></footer><p id="warning"></p></main>
+<dialog id="panel"><button id="close" aria-label="关闭">×</button><div id="content"></div></dialog>
+<script>
+const data=`城市夜景 🌃 #ffc959
+去城市观景台，七人各找一个地标，让其他人猜方向
+去滨江步道，七人并肩拍一段从今年走到明年的视频
+去有灯光秀的广场，七人跟着灯光变化轮流摆造型
+去亮灯的钟楼前，七人用手臂拼出不同的整点时间
+去河畔观景平台，每人拍一种不同颜色的倒影，拼成七色相册
+去看得到天际线的咖啡馆，七人合画一张城市夜景
+去夜间开放的摩天轮下，七人轮流说一个想实现的愿望
+去城市地标前，七人按身高排队拍一张新年明信片
+去亮灯的步行桥，七人轮流为眼前的夜景配一句电影旁白
+去跨年倒计时广场，七人从七数到一，每人喊一个数字
+夜市小吃 🍢 #ff91ad
+去夜市入口，七人各选一种小吃，凑一桌跨年拼盘
+去烤串摊，七人各推荐一串，投票选出今晚的招牌
+去糖葫芦摊，七人举着糖葫芦围成一圈拍一朵花
+去小吃街，分成三对各找一款当地小吃，第七人主持品尝会
+去热饮摊，七人用热饮碰杯，每人说一句七字祝福
+去美食广场，每人用同样的预算搭配一份迷你宵夜
+去夜市甜品区，七人找齐七种颜色的甜食拍张彩虹照
+去煎饼摊，七人轮流提名配料，一起设计一款跨年煎饼
+去夜市的老字号，七人各用一句话录一段探店视频
+去炸物摊，七人评出最喜欢的蘸料，给它起个新年名字
+音乐现场 🎵 #7be3d4
+去 KTV 包厢，七人接唱一首歌，每人只唱一句
+去自助录音棚，七人合录一首新年主题曲
+去有驻唱的餐厅，七人一起选一首歌送给彼此
+去唱片店，七人各找一张最像自己这一年的专辑封面
+去音乐节现场，七人各选一首最喜欢的歌，做成纪念歌单
+去排练室，七人各选一种节奏，合奏三十秒
+去音乐喷泉旁，七人跟着水柱的高低一起做手势舞
+去有点歌机的轰趴馆，一人放前奏，另两队各三人抢答歌名
+去露天音乐会，七人散场后各哼一段记得最清楚的旋律
+去朋友家的音响旁，七人轮流当 DJ，每人放一分钟年度爱歌
+街头打卡 📸 #baabff
+去大头贴店，七人挤进同一个画框，连拍四张鬼脸照
+去霓虹灯街，七人拍一张复古乐队封面
+去涂鸦墙前，七人分别模仿墙上的一个图案
+去老街牌坊下，七人摆出古装剧大结局的造型
+去商场的新年装置前，七人拍一张假装时间静止的照片
+去灯笼长廊，七人依次走过镜头，每人说一个祝福词
+去复古电话亭旁，七人轮流演一段给未来打电话的小短剧
+去橱窗街，七人各挑一个模特模仿它的姿势
+去文创园的彩色墙前，七人按衣服颜色从浅到深站成一排
+去亮灯的街角，七人用影子拼成一只奇怪的小怪兽
+围桌吃饭 🍕 #ffac79
+去火锅店，七人各点一道最爱吃的菜，讲讲为什么选它
+去披萨店，七人一起设计双拼口味，给两半分别取名今年和明年
+去饺子馆，七人各给一种馅配一句吉利话
+去烧烤店，七人轮流给右边的朋友颁一个年度特别奖
+去面馆，七人一起吃跨年面，聊一件想长久坚持的事
+去茶楼，七人边喝茶边接龙讲今年最离谱的一天
+去甜品店，七人围着一块蛋糕给新的一年唱生日歌
+去自助餐厅，七人各搭配一小盘食物，评选最佳摆盘
+去有包间的餐馆，七人各讲一件小时候过年的趣事
+去深夜粥铺，七人边喝粥边商量新年第一次旅行
+居家派对 🏠 #ffdc77
+去客厅沙发上，七人轮流投屏一张年度照片，讲讲背后的故事
+去厨房，七人分工煮一锅汤圆，一起吃新年第一口甜
+去餐桌旁，七人各写一张祝福卡，打乱后每人抽一张
+去投影幕前，七人各提名一部电影，投票选出跨年夜场
+去玄关，七人用围巾和帽子给彼此搭配一套走秀造型
+去客厅地毯上，七人围成一圈玩两真一假
+去书架旁，七人各抽一本书，选一句话送给左边的朋友
+去窗边，七人各录五秒新年寄语，剪成一条短片
+去家里的全身镜前，七人接力换位置拍变装视频
+去朋友家的长桌旁，七人一起包一份明年再拆的时间胶囊
+手作体验 🎨 #8bcfff
+去陶艺工作室，七人各捏一只代表自己的小动物
+去自助画室，七人每隔两分钟交换一次画布，完成七幅合作画
+去串珠店，七人各挑一种珠子，串成七条同款友谊手链
+去香薰工坊，七人各调一种代表今年的味道
+去拼豆店，七人各做一个像素头像，拼成全家福
+去版画工作室，七人合印一套新年贺卡
+去奶油胶手作店，七人互相设计一枚新年冰箱贴
+去花店的手作区，七人各选一枝花，扎成一束新年花束
+去烘焙教室，七人各装饰一块饼干，拼成七个字的祝福
+去灯笼工坊，七人各做一盏小灯，排成一行拍合照
+游戏竞技 🎲 #ff99c7
+去桌游店，七人开一局适合七人的阵营推理游戏
+去保龄球馆，七人每人投两球，比比谁击倒的瓶子最多
+去台球厅，三对搭档轮流上场，第七人当解说，下一局轮换
+去电玩城的篮球机前，七人轮流投篮，挑战总分破七百
+去飞镖馆，七人每人投三镖，比谁的总分最接近七十
+去乒乓球馆，七人轮流换人接球，挑战连续七拍
+去七人密室，七人各认领一种线索，一起找出口
+去剧本杀店，七人挑一个欢乐本，全程用角色名字互称
+去夹娃娃店，七人各试一次，把战利品选为派对吉祥物
+去舞机区，七人轮流上机，其余六人当应援团
+逛街寻宝 🛍️ #92e4b5
+去便利店，七人各花十元以内买一份神秘礼物再抽签交换
+去夜间书店，七人各找一个书名，串成一段新年故事
+去文具店，七人各挑一张明信片写给右边的人
+去超市零食区，七人各找一款童年零食，讲一段儿时回忆
+去玩具店，七人各找一个最像朋友的玩偶，让大家猜是谁
+去新年市集，七人各找一件带有生肖图案的小物
+去饰品店，七人一起选一件同款小饰品当跨年纪念
+去二手集市，七人各找一件老物件，编一个它的前世故事
+去商场导览图前，一人报店名，另外六人分两队比谁先找到位置
+去水果店，七人各挑一种水果，回家合做一碗水果沙拉
+公园散步 🌙 #c2a7ff
+去夜间开放的公园，七人结伴散步，每走一段换一个人领路
+去湖边的长椅旁，七人轮流说一件新年想尝试的事
+去亮灯的林荫道，七人一起录一分钟环境声，做新年语音日记
+去公园的凉亭里，七人玩一句一人的新年故事接龙
+去灯会入口，七人各选一盏最喜欢的灯，最后互相带路去看
+去公园的健身区，七人轮流带一个简单的伸展动作
+去有照明的草坪旁，七人一起找夜空中最亮的星，给它取名
+去公园的雕塑前，六人模仿雕塑，第七人拍照，轮流换位
+去花园的拱门下，七人两两搭手做隧道，轮流穿过迎接新年
+去公园环形步道，七人走完一圈，每人说一件想留在今年的事`.split('\n')
+const $=id=>document.getElementById(id), groups=[],items=[]
+for(let i=0;i<110;i+=11){groups.push(data[i].split(' '));items.push(...data.slice(i+1,i+11))}
+const icon=d=>'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+$('all').innerHTML=icon('M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11')+'活动清单'
+$('log').innerHTML=icon('M3 11a9 9 0 1 1 2 7M3 4v7h6m3-4v6l4 2')+'抽奖记录'
+let sound=true,ctx
+function audioIcon(){$('sound').innerHTML=icon('M3 9h4l5-5v16l-5-5H3Z '+(sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6'));$('sound').ariaPressed=sound}
+audioIcon();$('sound').onclick=()=>{sound=!sound;audioIcon()}
+function tone(f){if(!sound||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);o.start();o.stop(ctx.currentTime+.29)}
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+$('sky').innerHTML=repeat(175,i=>'<circle cx="'+Math.random()*100+'%" cy="'+Math.random()*100+'%" r="'+(Math.random()*1.6+.4)+'" fill="white" opacity="'+Math.random()*.7+'"/>')+repeat(35,i=>'<svg x="'+(i*37%99)+'%" y="'+(i*53%97)+'%" width="22" height="22"><path fill="'+groups[i%10][2]+'" d="'+(i%2?'M9 0Q10 8 18 9Q10 10 9 18Q8 10 0 9Q8 8 9 0':'M4 4l5-2 4 12-5 2Z')+'"/></svg>')+
+[[14,35,0],[86,30,1],[22,78,3],[79,74,2]].map(([x,y,k])=>'<svg class="burst" x="'+x+'%" y="'+y+'%" width="1" height="1" overflow="visible"><g stroke-linecap="round" stroke-width="3" transform="scale('+(k<2?1:.66)+')">'+repeat(24,i=>'<path transform="rotate('+i*15+')" stroke="'+groups[(k+i%2)%10][2]+'" d="M0 24v'+(i%2?32:58)+'m0 11v2"/>')+'</g></svg>').join('')
+$('wheel').innerHTML='<circle cy="7" r="294" fill="#784498"/><circle r="293" fill="#44266c" stroke="#ffbf54" stroke-width="6"/>'+repeat(40,i=>'<circle transform="rotate('+i*9+')" cy="-278" r="6" fill="#fff6b4" style="filter:drop-shadow(0 0 5px #ffd763)"/>')+'<circle r="264" fill="#ffe598"/><g id="disc">'+groups.map(([name,ico,c],i)=>'<g transform="rotate('+36*i+')"><path d="M0 0L-80.34 -247.27A260 260 0 0 1 80.34 -247.27Z" fill="'+c+'" stroke="#35204f" stroke-width="3"/><text text-anchor="middle" y="-192" font-size="46">'+ico+'</text><text text-anchor="middle" y="-151" font-size="22" font-weight="900" fill="#291b47">'+name+'</text></g>').join('')+'</g>'
+const old=["默契考验 🤝 #ffc959","一人出题，另外六人同时指向最符合描述的朋友","轮流闭眼数十秒，最接近的人选下一首歌","七人不商量，同时摆出一种动物姿势，看谁撞款","分成三对背对背比心，第七人评出最同步的一对","一人说关键词，其余六人写下第一联想，比比谁相同","七人轮流从一数到二十一，不定顺序，撞声就重来","轮流猜右手边朋友的宵夜首选，再由本人揭晓","一人做三个动作，六人闭眼听描述后一起复刻","七人同时伸零到五根手指，三次内凑出总数十七","一人哼前奏，其他人同时唱出第一句，看能否合拍","爆笑挑战 🤣 #ff91ad","七人轮流用播音腔读出一条外卖评价","一人逗笑，六人保持严肃，撑过三十秒就赢","每人模仿一种家电，让大家猜是什么","七人接力用不同语气说「我明年再洗碗」","每人给身边的物品拍一段十秒夸张广告","轮流用慢动作表演赶不上末班车","一人当导演，六人扮演突然断电的机器人","每人用一种动物叫声演绎新年快乐","七人依次走秀，把围巾或纸巾当时装","轮流把今天的小事说成重大新闻","音乐时刻 🎵 #7be3d4","一人打拍子，其余六人分声部唱一首熟歌","七人轮流点一首年度单曲，各放最爱的一段","一人用桌面敲出节奏，六人猜歌名","七人接唱同一首歌，每人只能唱一句","每人给同一段旋律填一句跨年歌词","一人控制暂停键，音乐停时六人定格","七人各选一种声音，合奏三十秒跨年交响曲","轮流唱一句带有数字的歌词，数字不能重复","三人哼歌三人猜，剩下一人计时，下一轮换人","七人围成圈，每人加一个舞步，最后一起跳完","合影留念 📸 #baabff","七人从矮到高排队，拍一张新年身高照","用自拍倒计时拍一张七人同时腾空或举手的照片","每人伸一只手叠成七层，拍下俯视照","七人分别摆出周一到周日的表情，拍一张合照","找一张以前的聚会照，七人一起复刻构图","七人挤进同一面镜子里拍张自拍","用手机连拍七张，每张轮流换一个主角","七个人围成一圈，镜头朝上拍一张花瓣照","选一部大家熟悉的电影，七人摆出海报造型","每人拿一件代表今年的东西合影","美食派对 🍕 #ffac79","七人各推荐一种零食，投票选出今晚的零食之王","给桌上的食物各起一个吉利的新年菜名","七人用现有零食拼出一个笑脸再分享","每人介绍一道自己家过年必吃的菜","三人设计饮品配方，三人取名，一人评选最佳创意","七人轮流描述一种家乡味道，让其他人猜食物","每人画一道菜，拼成七道菜的年夜饭菜单","用手边的饮料碰杯，每个人说一句七字祝福","每人提名一家想一起去的餐厅，投票定下次聚餐","一人当美食主播，六人轮流给同一份零食配旁白","真心话 💬 #ffdc77","轮流分享今年最想按下回放键的一天","每人说一件最近让自己开心的小事","七人各讲一个第一次见到左边朋友时的印象","每人分享今年学会的一个生活小窍门","如果明天全员放假，七人各提一个出游方案","轮流分享今年最值得的一笔小开销","每人说出一个曾经被朋友暖到的瞬间","用一个词形容今年，再轮流解释原因","每人推荐一本书或一部电影，限时二十秒","轮流讲一件小时候以为长大就会做的事","脑洞大开 🚀 #8bcfff","七人接龙编故事，每句开头必须是「没想到」","一人画一个圆，传给其余六人各添一笔","给七人小队取名字，匿名投票选出队名","假如七人开店，每人认领一个奇怪的职位","轮流发明一种超能力，由下一人补充一个副作用","七人各写一个词，再合作把它们编进一首诗","三人扮外星人，三人当翻译，一人采访地球跨年习俗","每人设计一个新节日，说说当天要做什么","一人指定普通物品，其余六人各想一种新用途","七人各画一块虚构大陆，拼成旅行地图","小游戏 🎲 #ff99c7","一人计时，另外两队各三人，轮流玩你画我猜","七人玩水果接龙，五秒内接不上就换个主题","每人说两件真事和一件假事，让大家找出假的","七人传话，最后一人公布自己听到的版本","一人选定房间内一件东西，其他人共问十个是非题来猜","七人轮流报数，遇到七的倍数或含七的数字就拍手","一人闭眼，其他六人交换两个座位，让他找变化","七人石头剪刀布两两淘汰，轮空者负责解说","一人藏一枚硬币，另外六人根据冷热提示寻找","七人依次重复前面的购物清单，再加一样东西","年度回忆 🏆 #92e4b5","七人各选一张今年的照片，讲讲背后的故事","一起回忆七人最近一次聚会，按时间拼出当天行程","每人提名一个年度口头禅，选出最有共鸣的一句","七人轮流为右边的朋友颁一个年度特别奖","每人说一个今年完成的小目标，大家一起鼓掌","按月份回顾这一年，七人合作填满十二个月","轮流分享今年最意外的一次相遇","每人用一段无声表演重现今年的高光时刻","七人一起列出今年最好笑的三件事","每人给自己的这一年起一个电影片名","新年心愿 ⭐ #c2a7ff","每人写一封给明年自己的短信，约好下次跨年打开","七人各说一个新年想坚持的小习惯","每人写一句祝福，折好打乱后每人抽一张","一起定下新年第一次七人聚会的日期","七人各选一个新年关键词，拼成群公告","每人许一个能在一周内完成的小愿望，找同伴互相提醒","录一段七人新年视频，每人对未来说五秒钟","轮流说一件明年想和左边朋友一起做的事","七人各折一颗纸星星，写下共同旅行的目的地","一起设计零点仪式，每人负责一个动作"],key='sevenNY2',panel=$('panel'),box=$('content')
+let legacy=[],records=[],busy=false,angle=0
+function warn(){$('warning').textContent='浏览器无法保存，请在离开前导出记录'}
+try{legacy=JSON.parse(localStorage.getItem('sevenNY1')||'[]');records=JSON.parse(localStorage.getItem(key)||'[]')}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(records))}catch{warn()}render()}
+function left(){let seen=new Set(records.slice(-1*(records.length%100||100)).map(r=>r.id));return items.map((_,i)=>i).filter(i=>!seen.has(i))}
+function render(){$('count').innerHTML='剩余 <b>'+left().length+'</b> / 100 件';$('go').textContent=left().length?'开始抽奖':'新一轮'}
+render()
+function show(html){box.innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;$('close').focus()}
+$('close').onclick=()=>panel.close()
+panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left||e.target===panel&&e.clientX>panel.getBoundingClientRect().right)panel.close()}
+function tag(i){return groups[Math.floor(i/10)].slice(0,2).reverse().join(' ')}
+$('all').onclick=()=>{
+show('<h2>活动清单</h2><input placeholder="搜索地点或玩法" aria-label="搜索活动"><section></section>')
+let input=box.querySelector('input'),pool=left()
+input.oninput=()=>box.querySelector('section').innerHTML=items.map((s,i)=>(tag(i)+s).includes(input.value.trim())?'<article><small>'+tag(i)+(pool.includes(i)?'':' · 本轮已抽')+'</small>'+s+'</article>':'').join('')||'<p>没有匹配的活动</p>';input.oninput()}
+const date=t=>new Date(t).toLocaleString('zh-CN',{hour12:false})
+$('log').onclick=()=>{
+let history=legacy.map(({id,t})=>({t,label:'旧版',category:old[Math.floor(id/10)*11].split(' ')[0],task:old[id+1+Math.floor(id/10)]})).concat(records.map(({id,t},i)=>({t,label:'第 '+(1+Math.floor(i/100))+' 轮',category:tag(id),task:items[id]})))
+show('<h2>抽奖记录 · '+history.length+'</h2><small>仅保存在当前浏览器</small>'+(history.length?'<div class="actions"><button id="export">导出 CSV</button><button id="clear">清空记录</button></div>':'<p>还没有记录，去转一圈吧！</p>')+history.map(({label,category,task,t})=>'<article><small>'+label+' · '+category+' · '+date(t)+'</small>'+task+'</article>').reverse().join(''))
+if(!history.length)return
+$('clear').onclick=()=>{if(confirm('清空全部记录并重置转盘？此操作无法撤销。')){legacy=[];localStorage.removeItem('sevenNY1');records=[];save();panel.close()}}
+$('export').onclick=()=>{let a=document.createElement('a');a.download='七人跨年记录.csv';a.href=URL.createObjectURL(new Blob(['\ufeff轮次,时间,类别,活动\r\n'+history.map(({label,t,category,task})=>[label,date(t),category,task].map(x=>'"'+x+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}}
+function spin(){
+if(busy)return
+let pool=left()
+if(!pool.length){if(!confirm('本轮已抽完，保留记录并开始新一轮？'))return;pool=items.map((_,i)=>i)}
+panel.close();busy=true
+for(let n of ['go','all','log'])$(n).disabled=true
+$('go').textContent='抽取中'
+try{ctx??=new AudioContext();ctx.resume()}catch{}
+let id=pool[Math.floor(Math.random()*pool.length)],target=angle+1800+((360-angle%360-Math.floor(id/10)*36+360)%360),start=performance.now(),last=-1
+records.push({id,t:Date.now()});save();$('go').textContent='抽取中'
+function frame(now){
+let p=Math.min(1,Math.max(0,(now-start)/(matchMedia('(prefers-reduced-motion: reduce)').matches?100:3500))),a=target-(target-angle)*(1-p)**4
+$('disc').setAttribute('transform','rotate('+a+')')
+if(Math.floor(a/36)!=last){last=Math.floor(a/36);tone(530)}
+if(p<1)return requestAnimationFrame(frame)
+angle=target%360;busy=false;render()
+for(let n of ['go','all','log'])$(n).disabled=false
+;[660,830,990].forEach((f,i)=>setTimeout(()=>tone(f),i*110))
+let [place,...action]=items[id].split('，')
+show('<div class="result"><em>'+tag(id)+'</em><h2 style="margin-bottom:10px">'+place+'</h2><p style="line-height:1.75;margin-bottom:24px">'+action.join('，')+'</p><button id="again">再抽一次</button> <button class="gold" id="ok">就玩这个</button></div>')
+$('again').onclick=spin;$('ok').onclick=()=>panel.close()}
+requestAnimationFrame(frame)}
+$('go').onclick=spin
+</script></html>
